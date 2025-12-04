@@ -1,0 +1,9 @@
+{
+  "name": "course-token-frontend",
+  "version": "1.0.0",
+  "description": "Simple frontend for CourseToken",
+  "scripts": {
+    "dev": "npx http-server . -p 3000 -o"
+  }
+}
+

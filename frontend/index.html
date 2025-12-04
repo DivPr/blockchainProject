@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CourseToken - ERC20 Faucet</title>
+    <link rel="stylesheet" href="src/styles.css">
+    <script src="https://unpkg.com/ethers@5.7.2/dist/ethers.umd.min.js" 
+            onerror="alert('Failed to load ethers.js library. Please check your internet connection.')"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CourseToken (CRS)</h1>
+            <div id="wallet-section">
+                <button id="connect-btn" class="btn">Connect Wallet</button>
+                <div id="wallet-info" class="hidden">
+                    <p id="address"></p>
+                    <p id="balance">Balance: 0 CRS</p>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="card">
+                <h2>Token Info</h2>
+                <div class="info">
+                    <p>Total Supply: <span id="total-supply">Loading...</span></p>
+                    <p>Max Supply: 1,000,000 CRS</p>
+                    <p>Your Balance: <span id="user-balance">0 CRS</span></p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Faucet</h2>
+                <p>Get 100 CRS tokens for free! (2 minute cooldown)</p>
+                <p id="faucet-status" style="margin: 10px 0; font-size: 0.9em;"></p>
+                <button id="faucet-btn" class="btn btn-disabled" disabled>Get 100 CRS</button>
+            </div>
+
+            <div class="card">
+                <h2>Transfer</h2>
+                <form id="transfer-form">
+                    <div>
+                        <label for="recipient">To Address:</label>
+                        <input type="text" id="recipient" placeholder="0x..." required>
+                    </div>
+                    <div>
+                        <label for="amount">Amount:</label>
+                        <input type="number" id="amount" placeholder="100" step="0.01" required>
+                    </div>
+                    <button type="submit" class="btn" disabled>Send</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Wait for ethers to load before running main.js
+        window.addEventListener('load', function() {
+            if (typeof ethers === 'undefined') {
+                console.error('Ethers.js not loaded!');
+                document.body.innerHTML = '<div style="text-align:center;padding:50px;color:white;"><h1>Error</h1><p>Failed to load ethers.js library. Please refresh the page.</p></div>';
+            } else {
+                const script = document.createElement('script');
+                script.src = 'src/main.js';
+                document.body.appendChild(script);
+            }
+        });
+    </script>
+</body>
+</html>
+
