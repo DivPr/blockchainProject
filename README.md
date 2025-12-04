@@ -55,26 +55,4 @@ npm run dev
    - Add network: http://127.0.0.1:8545, Chain ID: 1337
    - Import one of the test accounts from Hardhat node output
 
-## Deploy to Sepolia
-
-1. Create `.env` file:
-```
-SEPOLIA_URL=https://sepolia.infura.io/v3/YOUR_KEY
-PRIVATE_KEY=your_private_key
-```
-
-2. Deploy:
-```bash
-npm run deploy:sepolia
-```
-
-3. Update frontend with deployed address
-
-## Project Requirements
-
-✅ Working Smart Contract (40 points)
-✅ Deployment on Sepolia (5 points)  
-✅ Live Demo (30 points)
-✅ Hardhat Tests (25 points)
-✅ Working Front-end (6 points extra credit)
 
